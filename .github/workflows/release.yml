@@ -23,8 +23,11 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          version=$(jq -er '.version | select(type == "string" and test("^20[0-9]{2}[.](0|[1-9][0-9]*)$"))' package.json)
+          version=$(jq -er '.header.version | select(type == "string" and test("^20[0-9]{2}[.](0|[1-9][0-9]*)$"))' package.json)
           test "$RELEASE_TAG" = "v$version"
+          # Devices install a release only when their app reads its figureFormat.
+          jq -e '.header.packageContractVersion == "1.0" and .header.component == "device-figures-pkg"
+            and (.compatibility.figureFormat | type == "number" and . == floor)' package.json
 
       - name: Create package
         # Keep figures/ at the archive root for extraction into the install directory.

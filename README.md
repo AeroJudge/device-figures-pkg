@@ -1,7 +1,7 @@
 # AeroJudge Figures Package
 
-Figure SVGs and audio for judge devices. Device setup and updates install this
-package from its latest release.
+Figure SVGs and audio for judge devices. Bullseye devices use exactly `v2027.0`.
+Trixie devices use the newest release whose `figureFormat` their app can read.
 
 The [release workflow](.github/workflows/release.yml) checks that the pushed
 tag matches the version in `package.json`, creates `figures.zip` with
@@ -14,6 +14,13 @@ The season comes from the package version: `2027.0` means season 2027.
 Do not duplicate it in a separate `season` field or `season.cfg`. The app
 derives its two-digit season (for example, `27`) from the installed package
 version.
+
+`figureFormat` in `package.json` changes only when the way the app reads figures
+changes. A corrected figure keeps the same format.
+
+**Do not publish `v2027.1` before both Bullseye pins, figures `v2027.0` and volume
+`v2.1`, are on `main` in `device-scripts` and proven on a device.** The Bullseye
+app cannot read the `package.json` format that starts with `v2027.1`.
 
 ## Figures and audio layout
 
